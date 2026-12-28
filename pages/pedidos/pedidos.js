@@ -26,7 +26,8 @@
         identificacao.required = !anonimo;
         if (anonimo) identificacao.value = "";
 
-        const podeExibirNome = !anonimo && consentimento.checked;
+        const pareceEmail = identificacao.value.includes("@");
+        const podeExibirNome = !anonimo && consentimento.checked && !pareceEmail;
         campoExibirNome.hidden = !podeExibirNome;
         if (!podeExibirNome) exibirNome.checked = false;
     }
@@ -96,5 +97,50 @@
         }
     });
 
+    async function carregarPedidosPublicados() {
+        const lista = document.getElementById("pedidos-publicados-lista");
+        if (!lista) return;
+
+        try {
+            const resposta = await fetch(API_URL, { method: "GET" });
+            if (!resposta.ok) throw new Error("Falha ao consultar pedidos publicados.");
+
+            const pedidos = await resposta.json();
+            lista.replaceChildren();
+
+            if (!Array.isArray(pedidos) || pedidos.length === 0) {
+                const vazio = document.createElement("p");
+                vazio.className = "pedidos-lista-status";
+                vazio.textContent = "Ainda não há pedidos públicos. Quando houver pedidos aprovados e autorizados, eles aparecerão aqui.";
+                lista.appendChild(vazio);
+                return;
+            }
+
+            pedidos.forEach(item => {
+                const card = document.createElement("article");
+                card.className = "pedido-publicado";
+
+                const paragrafo = document.createElement("p");
+                paragrafo.textContent = item.pedido || "";
+
+                const autoria = document.createElement("small");
+                autoria.textContent = item.nome_publico
+                    ? `Pedido compartilhado por ${item.nome_publico}`
+                    : "Pedido compartilhado anonimamente";
+
+                card.append(paragrafo, autoria);
+                lista.appendChild(card);
+            });
+        } catch (erro) {
+            const status = document.createElement("p");
+            status.className = "pedidos-lista-status";
+            status.textContent = "Não foi possível carregar os pedidos publicados neste momento.";
+            lista.replaceChildren(status);
+            console.warn("Falha ao carregar pedidos publicados:", erro);
+        }
+    }
+
     atualizarCampos();
+    identificacao.addEventListener("input", atualizarCampos);
+    carregarPedidosPublicados();
 })();

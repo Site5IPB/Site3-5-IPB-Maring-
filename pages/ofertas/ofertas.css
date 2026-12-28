@@ -1,0 +1,30 @@
+/* =========================================================
+   OFERTAS — SIPB MARINGÁ
+   ========================================================= */
+.ofertas-container { width: min(1180px, 90%); margin: 0 auto; }
+.ofertas-intro { padding: 62px 0 56px; background: var(--cor-fundo); border-bottom: 1px solid var(--cor-borda); }
+.ofertas-label, .ofertas-eyebrow { margin: 0 0 10px; color: var(--verde-medio); font-size: .82rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.ofertas-intro h1 { max-width: 850px; margin: 0 0 16px; color: var(--cor-texto); font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.12; }
+.ofertas-lead { max-width: 760px; margin: 0; color: var(--cor-texto-secundario); font-size: 1.08rem; line-height: 1.75; }
+.ofertas-section { padding: 58px 0; background: var(--cor-fundo); }
+.ofertas-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); align-items: center; gap: 54px; }
+.ofertas-copy { max-width: 690px; }
+.ofertas-copy h2, .ofertas-duvidas h2 { margin: 0 0 15px; color: var(--cor-texto); font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.2; }
+.ofertas-copy p:not(.ofertas-eyebrow), .ofertas-duvidas p { margin: 0 0 13px; color: var(--cor-texto-secundario); line-height: 1.75; }
+.ofertas-pix { padding: 26px; background: var(--cor-fundo-card); border: 1px solid var(--cor-borda); border-radius: var(--raio-grande); box-shadow: var(--sombra-suave); }
+.ofertas-pix-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.ofertas-pix-head .ofertas-eyebrow { margin-bottom: 3px; }
+.ofertas-pix-head h2 { color: var(--cor-texto); font-size: 1.5rem; }
+.ofertas-pix-icon { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid var(--cor-borda); border-radius: 14px; color: var(--verde-medio); font-size: .9rem; font-weight: 900; }
+.ofertas-qr-placeholder { display: flex; width: min(100%, 270px); aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin: 0 auto 20px; border: 2px dashed var(--cor-borda); border-radius: var(--raio-medio); background: var(--cor-fundo-secundario); color: var(--cor-texto-secundario); text-align: center; }
+.ofertas-qr-placeholder span { color: var(--cor-texto); font-size: 1.05rem; font-weight: 800; }
+.ofertas-qr-placeholder small { font-size: .85rem; }
+.ofertas-pix-note, .ofertas-seguranca { color: var(--cor-texto-secundario); font-size: .9rem; line-height: 1.6; }
+.ofertas-seguranca { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--cor-borda); }
+.ofertas-section-soft { background: var(--cor-fundo-secundario); }
+.ofertas-duvidas { max-width: 760px; text-align: center; }
+.ofertas-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 10px; padding: 10px 20px; border-radius: var(--raio-medio); background: var(--verde-principal); color: #fff; font-weight: 700; }
+.ofertas-button:hover { background: var(--verde-escuro); transform: translateY(-1px); }
+@media (max-width: 800px) { .ofertas-layout { grid-template-columns: 1fr; gap: 30px; } .ofertas-pix { max-width: 520px; width: 100%; margin: 0 auto; } }
+@media (max-width: 600px) { .ofertas-container { width: min(100% - 32px, 1180px); } .ofertas-intro { padding: 40px 0; } .ofertas-section { padding: 40px 0; } .ofertas-pix { padding: 20px; } }
+@media (prefers-reduced-motion: reduce) { .ofertas-button { transition: none; } }

@@ -67,6 +67,10 @@ function carregarHeader() {
                     Vida Espiritual
                 </a>
 
+                <a href="${ROOT}pages/pedidos/pedidos.html" data-page="pedidos">
+                    Pedidos
+                </a>
+
                 <a href="${ROOT}pages/ofertas/ofertas.html" data-page="ofertas">
                     Ofertas
                 </a>
@@ -296,6 +300,9 @@ function configurarPaginaAtual() {
 
     } else if (caminho.includes("/vida-espiritual/")) {
         paginaAtual = "vida-espiritual";
+
+    } else if (caminho.includes("/pedidos/")) {
+        paginaAtual = "pedidos";
 
     } else if (caminho.includes("/ofertas/")) {
         paginaAtual = "ofertas";

@@ -176,7 +176,7 @@
                 return data && data < hoje;
             });
 
-            GRUPOS.forEach(grupo => {
+            GRUPOS.slice(0, -1).forEach(grupo => {
                 const grupoItens = futuros
                     .filter(item => classificarProgramacao(item) === grupo.id)
                     .sort((a, b) => String(a.data).localeCompare(String(b.data)));
@@ -191,12 +191,21 @@
                 .sort((a, b) => String(a.data).localeCompare(String(b.data)));
             const especiais = elemento("eventos-especiais");
             if (especiais) {
-                const especiaisCombinados = eventosFuturos.map(item => ({
-                    ...item,
-                    titulo: item.titulo,
-                    categoria: item.categoria || "Evento especial"
-                }));
-                especiaisCombinados.forEach(item => especiais.appendChild(criarCard(item)));
+                especiais.replaceChildren();
+                const programacoesEspeciais = futuros.filter(
+                    item => classificarProgramacao(item) === "eventos-especiais"
+                );
+                const especiaisCombinados = [
+                    ...programacoesEspeciais,
+                    ...eventosFuturos.map(item => ({
+                        ...item,
+                        titulo: item.titulo,
+                        categoria: item.categoria || "Evento especial"
+                    }))
+                ];
+                especiaisCombinados
+                    .sort((a, b) => String(a.data).localeCompare(String(b.data)))
+                    .forEach(item => especiais.appendChild(criarCard(item)));
                 if (!especiaisCombinados.length) {
                     mostrarVazio(especiais, "Nenhum evento especial cadastrado no momento.");
                 }

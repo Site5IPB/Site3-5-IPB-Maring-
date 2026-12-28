@@ -1,0 +1,198 @@
+/* =========================================================
+   PEDIDOS DE ORAÇÃO — SIPB MARINGÁ
+   ========================================================= */
+.pedidos-container {
+    width: min(1180px, 90%);
+    margin: 0 auto;
+}
+.pedidos-intro {
+    padding: 76px 0 68px;
+    background: linear-gradient(135deg, var(--cor-fundo-secundario), var(--cor-fundo));
+    border-bottom: 1px solid var(--cor-borda);
+}
+.pedidos-label, .pedidos-kicker {
+    margin-bottom: 10px;
+    color: var(--verde-medio);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.pedidos-intro h1 {
+    margin-bottom: 16px;
+    color: var(--cor-texto);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.1;
+}
+.pedidos-lead {
+    max-width: 700px;
+    color: var(--cor-texto-secundario);
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+.pedidos-conteudo {
+    padding: 64px 0 80px;
+    background: var(--cor-fundo);
+}
+.pedidos-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 48px;
+}
+.pedidos-info {
+    position: sticky;
+    top: calc(var(--altura-header) + 28px);
+    padding-top: 12px;
+}
+.pedidos-info h2 {
+    margin-bottom: 14px;
+    color: var(--cor-texto);
+    font-size: 1.65rem;
+    line-height: 1.25;
+}
+.pedidos-info p {
+    margin-bottom: 14px;
+    color: var(--cor-texto-secundario);
+    line-height: 1.75;
+}
+.pedidos-aviso {
+    display: grid;
+    gap: 7px;
+    margin-top: 28px;
+    padding: 18px;
+    background: var(--cor-fundo-secundario);
+    border-left: 3px solid var(--verde-medio);
+    border-radius: var(--raio-pequeno);
+    color: var(--cor-texto-secundario);
+    font-size: .92rem;
+}
+.pedidos-aviso strong { color: var(--cor-texto); }
+.pedidos-form-card {
+    padding: clamp(22px, 4vw, 38px);
+    background: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-grande);
+    box-shadow: var(--sombra-suave);
+}
+.pedidos-form-cabecalho { margin-bottom: 26px; }
+.pedidos-form-cabecalho h2 {
+    color: var(--cor-texto);
+    font-size: 1.8rem;
+}
+.pedidos-fieldset {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
+}
+.pedidos-fieldset legend, .pedidos-campo > label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--cor-texto);
+    font-weight: 700;
+}
+.pedidos-opcao {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-medio);
+    cursor: pointer;
+}
+.pedidos-opcao:has(input:checked) {
+    border-color: var(--verde-medio);
+    background: var(--cor-fundo-secundario);
+}
+.pedidos-opcao input, .pedidos-check input {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--verde-principal);
+    flex: 0 0 auto;
+}
+.pedidos-opcao span { display: grid; gap: 3px; }
+.pedidos-opcao strong { color: var(--cor-texto); }
+.pedidos-opcao small, .pedidos-campo small {
+    color: var(--cor-texto-secundario);
+    line-height: 1.5;
+}
+.pedidos-campo { margin-bottom: 22px; }
+.pedidos-campo input, .pedidos-campo textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    background: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-pequeno);
+    color: var(--cor-texto);
+    font: inherit;
+    outline: none;
+    transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+.pedidos-campo input:focus, .pedidos-campo textarea:focus {
+    border-color: var(--verde-medio);
+    box-shadow: 0 0 0 3px rgba(47, 125, 87, .12);
+}
+.pedidos-campo textarea { min-height: 150px; resize: vertical; }
+.pedidos-campo small { display: block; margin-top: 7px; }
+.pedidos-contador {
+    margin-top: 5px;
+    color: var(--cor-texto-secundario);
+    font-size: .8rem;
+    text-align: right;
+}
+.pedidos-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin: 16px 0;
+    color: var(--cor-texto-secundario);
+    font-size: .92rem;
+    line-height: 1.55;
+    cursor: pointer;
+}
+.pedidos-privacidade {
+    margin: 14px 0 20px;
+    color: var(--cor-texto-secundario);
+    font-size: .84rem;
+    line-height: 1.6;
+}
+.pedidos-submit {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    border: 1px solid var(--verde-principal);
+    border-radius: var(--raio-pequeno);
+    background: var(--verde-principal);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transicao), transform var(--transicao);
+}
+.pedidos-submit:hover { background: var(--verde-escuro); transform: translateY(-1px); }
+.pedidos-submit:disabled { opacity: .65; cursor: wait; transform: none; }
+.pedidos-feedback { min-height: 24px; margin-top: 14px; color: var(--cor-texto-secundario); font-size: .92rem; }
+.pedidos-feedback.sucesso { color: #28734d; }
+.pedidos-feedback.erro { color: #b42318; }
+[hidden] { display: none !important; }
+@media (max-width: 800px) {
+    .pedidos-intro { padding: 54px 0 46px; }
+    .pedidos-conteudo { padding: 42px 0 58px; }
+    .pedidos-layout { grid-template-columns: 1fr; gap: 28px; }
+    .pedidos-info { position: static; }
+}
+@media (max-width: 550px) {
+    .pedidos-container { width: 92%; }
+    .pedidos-intro { padding: 42px 0 38px; }
+    .pedidos-lead { font-size: 1rem; }
+    .pedidos-form-card { padding: 21px 17px; }
+    .pedidos-form-cabecalho h2 { font-size: 1.55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pedidos-submit, .pedidos-campo input, .pedidos-campo textarea { transition: none; }
+}

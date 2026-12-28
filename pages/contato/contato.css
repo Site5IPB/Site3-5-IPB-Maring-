@@ -1,0 +1,29 @@
+/* =========================================================
+   CONTATO — SIPB MARINGÁ
+   ========================================================= */
+.contato-container { width: min(1180px, 90%); margin: 0 auto; }
+.contato-intro { padding: 62px 0 56px; background: var(--cor-fundo); border-bottom: 1px solid var(--cor-borda); }
+.contato-label, .contato-eyebrow { margin: 0 0 10px; color: var(--verde-medio); font-size: .82rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.contato-intro h1 { max-width: 850px; margin: 0 0 16px; color: var(--cor-texto); font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.12; }
+.contato-lead { max-width: 760px; margin: 0; color: var(--cor-texto-secundario); font-size: 1.08rem; line-height: 1.75; }
+.contato-section { padding: 58px 0; background: var(--cor-fundo); }
+.contato-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.contato-card { min-width: 0; padding: 26px 24px; background: var(--cor-fundo-card); border: 1px solid var(--cor-borda); border-radius: var(--raio-grande); box-shadow: var(--sombra-suave); }
+.contato-icon { display: grid; width: 46px; height: 46px; place-items: center; margin-bottom: 20px; border-radius: 13px; background: var(--cor-fundo-secundario); color: var(--verde-medio); font-size: 1.35rem; font-weight: 800; }
+.contato-card h2, .contato-convite h2 { margin: 0 0 12px; color: var(--cor-texto); font-size: 1.4rem; }
+.contato-card p:not(.contato-eyebrow) { margin: 0 0 14px; color: var(--cor-texto-secundario); line-height: 1.65; }
+.contato-card address { margin-bottom: 16px; color: var(--cor-texto-secundario); font-style: normal; line-height: 1.75; }
+.contato-link { display: inline-block; color: var(--verde-medio); font-weight: 700; overflow-wrap: anywhere; }
+.contato-link:hover { text-decoration: underline; }
+.contato-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.contato-social a { display: inline-flex; align-items: center; min-height: 36px; padding: 7px 11px; border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); color: var(--cor-texto); font-size: .9rem; font-weight: 600; }
+.contato-social a:hover { border-color: var(--verde-medio); background: var(--cor-fundo-secundario); }
+.contato-section-soft { background: var(--cor-fundo-secundario); }
+.contato-convite { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.contato-convite > div { max-width: 720px; }
+.contato-convite p:not(.contato-eyebrow) { color: var(--cor-texto-secundario); line-height: 1.7; }
+.contato-button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-height: 44px; padding: 10px 19px; border-radius: var(--raio-medio); background: var(--verde-principal); color: #fff; font-weight: 700; }
+.contato-button:hover { background: var(--verde-escuro); transform: translateY(-1px); }
+@media (max-width: 850px) { .contato-grid { grid-template-columns: 1fr 1fr; } .contato-convite { align-items: flex-start; flex-direction: column; } }
+@media (max-width: 600px) { .contato-container { width: min(100% - 32px, 1180px); } .contato-intro { padding: 40px 0; } .contato-section { padding: 40px 0; } .contato-grid { grid-template-columns: 1fr; gap: 12px; } .contato-card { padding: 22px; } }
+@media (prefers-reduced-motion: reduce) { .contato-button { transition: none; } }

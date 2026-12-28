@@ -67,6 +67,10 @@ function carregarHeader() {
                     Vida Espiritual
                 </a>
 
+                <a href="${ROOT}pages/pedidos/pedidos.html" data-page="pedidos">
+                    Pedidos
+                </a>
+
                 <a href="${ROOT}pages/ofertas/ofertas.html" data-page="ofertas">
                     Ofertas
                 </a>
@@ -161,15 +165,15 @@ function carregarFooter() {
 
                     <div class="footer-social">
 
-                        <a href="#" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.instagram.com/ipbmaringa/" target="_blank" rel="noopener noreferrer">
                             Instagram
                         </a>
 
-                        <a href="#" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.facebook.com/ip.america" target="_blank" rel="noopener noreferrer">
                             Facebook
                         </a>
 
-                        <a href="#" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.youtube.com/results?search_query=5%C2%AA+Igreja+Presbiteriana+de+Maring%C3%A1" target="_blank" rel="noopener noreferrer">
                             YouTube
                         </a>
 
@@ -297,6 +301,9 @@ function configurarPaginaAtual() {
     } else if (caminho.includes("/vida-espiritual/")) {
         paginaAtual = "vida-espiritual";
 
+    } else if (caminho.includes("/pedidos/")) {
+        paginaAtual = "pedidos";
+
     } else if (caminho.includes("/ofertas/")) {
         paginaAtual = "ofertas";
 
@@ -354,6 +361,14 @@ function configurarHeaderScroll() {
 document.addEventListener("DOMContentLoaded", () => {
 
     carregarHeader();
+
+    if (typeof atualizarBotaoTema === "function") {
+        atualizarBotaoTema(
+            document.documentElement.getAttribute("data-theme") === "dark"
+                ? "dark"
+                : "light"
+        );
+    }
 
     carregarFooter();
 

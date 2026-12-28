@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Envie seu pedido de oração à 5ª Igreja Presbiteriana de Maringá.">
+    <title>Pedidos de oração | SIPB Maringá</title>
+    <link rel="icon" type="image/x-icon" href="../../asssets/logo/ipb.ico">
+    <link rel="stylesheet" href="../../beckend/css/global.css">
+    <link rel="stylesheet" href="../../beckend/css/components.css">
+    <link rel="stylesheet" href="pedidos.css">
+</head>
+<body data-root="../../">
+    <header id="header"></header>
+    <main>
+        <section class="pedidos-intro">
+            <div class="pedidos-container">
+                <p class="pedidos-label">Cuidado e comunhão</p>
+                <h1>Pedidos de oração</h1>
+                <p class="pedidos-lead">Queremos caminhar com você. Compartilhe seu pedido para que nossa igreja possa orar e cuidar de você.</p>
+            </div>
+        </section>
+
+        <section class="pedidos-conteudo">
+            <div class="pedidos-container pedidos-layout">
+                <aside class="pedidos-info">
+                    <h2>Estamos juntos em oração</h2>
+                    <p>Seu pedido será recebido pela equipe responsável e passará por análise antes de qualquer publicação no site.</p>
+                    <p>Se preferir, você pode enviar de forma anônima. Seus dados de contato não serão exibidos publicamente.</p>
+                    <div class="pedidos-aviso">
+                        <strong>Privacidade e cuidado</strong>
+                        <span>Compartilhe somente as informações que desejar. Pedidos enviados para oração não são publicados automaticamente.</span>
+                    </div>
+                </aside>
+
+                <section class="pedidos-form-card" aria-labelledby="pedidos-form-titulo">
+                    <div class="pedidos-form-cabecalho">
+                        <p class="pedidos-kicker">Compartilhe conosco</p>
+                        <h2 id="pedidos-form-titulo">Enviar pedido</h2>
+                    </div>
+                    <form id="pedido-oracao-form" novalidate>
+                        <fieldset class="pedidos-fieldset">
+                            <legend>Como deseja enviar?</legend>
+                            <label class="pedidos-opcao">
+                                <input type="radio" name="anonimo" value="nao" checked>
+                                <span><strong>Com identificação</strong><small>Informe seu nome ou e-mail para contato.</small></span>
+                            </label>
+                            <label class="pedidos-opcao">
+                                <input type="radio" name="anonimo" value="sim">
+                                <span><strong>Anonimamente</strong><small>Seu pedido será enviado sem identificação.</small></span>
+                            </label>
+                        </fieldset>
+
+                        <div class="pedidos-campo" id="campo-identificacao">
+                            <label for="pedido-nome">Nome ou e-mail</label>
+                            <input id="pedido-nome" name="nome" type="text" maxlength="160" autocomplete="name" placeholder="Como podemos identificar você?">
+                            <small>Esse dado será usado somente pela equipe responsável e não será exibido no site.</small>
+                        </div>
+
+                        <div class="pedidos-campo">
+                            <label for="pedido-texto">Seu pedido de oração</label>
+                            <textarea id="pedido-texto" name="pedido" rows="6" minlength="1" maxlength="700" required placeholder="Escreva aqui seu pedido (até 700 caracteres)."></textarea>
+                            <div class="pedidos-contador"><span id="pedido-contagem">0</span>/700</div>
+                        </div>
+
+                        <label class="pedidos-check">
+                            <input id="pedido-consentimento" type="checkbox">
+                            <span>Autorizo que o pedido seja considerado para publicação no site após análise da equipe. Entendo que a publicação não é automática.</span>
+                        </label>
+
+                        <label class="pedidos-check pedidos-check-nome" id="campo-exibir-nome" hidden>
+                            <input id="pedido-exibir-nome" type="checkbox">
+                            <span>Se aprovado, autorizo que meu nome seja exibido junto ao pedido.</span>
+                        </label>
+
+                        <p class="pedidos-privacidade">A autorização é opcional. Sem ela, o pedido será encaminhado somente para a equipe de oração.</p>
+                        <button class="pedidos-submit" id="pedido-enviar" type="submit">Enviar pedido de oração</button>
+                        <p class="pedidos-feedback" id="pedido-feedback" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+            </div>
+
+            <section class="pedidos-publicados" aria-labelledby="pedidos-publicados-titulo">
+                <div class="pedidos-publicados-cabecalho">
+                    <p class="pedidos-kicker">Comunhão em oração</p>
+                    <h2 id="pedidos-publicados-titulo">Pedidos compartilhados</h2>
+                    <p>Somente pedidos aprovados e autorizados para publicação aparecem aqui.</p>
+                </div>
+                <div class="pedidos-publicados-lista" id="pedidos-publicados-lista" aria-live="polite">
+                    <p class="pedidos-lista-status">Carregando pedidos publicados...</p>
+                </div>
+            </section>
+        </section>
+    </main>
+    <footer id="footer"></footer>
+    <script src="../../beckend/js/global.js"></script>
+    <script src="../../beckend/js/components.js"></script>
+    <script src="pedidos.js"></script>
+</body>
+</html>

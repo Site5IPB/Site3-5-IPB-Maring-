@@ -165,15 +165,15 @@ function carregarFooter() {
 
                     <div class="footer-social">
 
-                        <a href="#" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.instagram.com/ipbmaringa/" target="_blank" rel="noopener noreferrer">
                             Instagram
                         </a>
 
-                        <a href="#" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.instagram.com/ipbmaringa/" target="_blank" rel="noopener noreferrer">
                             Facebook
                         </a>
 
-                        <a href="#" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.instagram.com/ipbmaringa/" target="_blank" rel="noopener noreferrer">
                             YouTube
                         </a>
 

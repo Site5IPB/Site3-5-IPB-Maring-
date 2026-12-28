@@ -169,11 +169,11 @@ function carregarFooter() {
                             Instagram
                         </a>
 
-                        <a href="https://www.instagram.com/ipbmaringa/" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.facebook.com/ip.america" target="_blank" rel="noopener noreferrer">
                             Facebook
                         </a>
 
-                        <a href="https://www.instagram.com/ipbmaringa/" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.youtube.com/results?search_query=5%C2%AA+Igreja+Presbiteriana+de+Maring%C3%A1" target="_blank" rel="noopener noreferrer">
                             YouTube
                         </a>
 
@@ -361,6 +361,14 @@ function configurarHeaderScroll() {
 document.addEventListener("DOMContentLoaded", () => {
 
     carregarHeader();
+
+    if (typeof atualizarBotaoTema === "function") {
+        atualizarBotaoTema(
+            document.documentElement.getAttribute("data-theme") === "dark"
+                ? "dark"
+                : "light"
+        );
+    }
 
     carregarFooter();
 

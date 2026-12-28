@@ -196,3 +196,50 @@
 @media (prefers-reduced-motion: reduce) {
     .pedidos-submit, .pedidos-campo input, .pedidos-campo textarea { transition: none; }
 }
+
+/* =========================================================
+   PEDIDOS PUBLICADOS
+   ========================================================= */
+.pedidos-publicados {
+    margin-top: 64px;
+    padding-top: 44px;
+    border-top: 1px solid var(--cor-borda);
+}
+.pedidos-publicados-cabecalho {
+    max-width: 720px;
+    margin-bottom: 24px;
+}
+.pedidos-publicados-cabecalho h2 {
+    margin-bottom: 8px;
+    color: var(--cor-texto);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+}
+.pedidos-publicados-cabecalho > p:last-child,
+.pedidos-lista-status {
+    color: var(--cor-texto-secundario);
+}
+.pedidos-publicados-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.pedido-publicado {
+    padding: 20px;
+    background: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-medio);
+}
+.pedido-publicado p {
+    color: var(--cor-texto);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.pedido-publicado small {
+    display: block;
+    margin-top: 12px;
+    color: var(--cor-texto-secundario);
+}
+@media (max-width: 650px) {
+    .pedidos-publicados-lista { grid-template-columns: 1fr; }
+}

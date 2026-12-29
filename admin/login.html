@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Entrar | Área Administrativa — SIPB Maringá</title>
+  <link rel="icon" href="../asssets/logo/ipb.ico">
+  <link rel="stylesheet" href="../beckend/css/global.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-login-page">
+  <main class="login-layout">
+    <a class="login-back" href="../index.html">← Voltar ao site</a>
+    <section class="login-card">
+      <img src="../asssets/logo/ipb.ico" alt="" class="login-logo">
+      <p class="admin-eyebrow">5ª Igreja Presbiteriana de Maringá</p>
+      <h1>Área Administrativa</h1>
+      <p class="login-description">Entre com suas credenciais para acessar o painel de gerenciamento.</p>
+      <form id="login-form">
+        <label for="usuario">Usuário</label><input id="usuario" name="usuario" autocomplete="username" required maxlength="80">
+        <label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="current-password" required>
+        <button class="admin-button admin-button-primary" id="login-submit" type="submit">Entrar no painel</button>
+        <p id="login-message" class="form-message" role="alert" aria-live="polite"></p>
+      </form>
+      <p class="login-security">🔒 Conexão protegida pelo servidor da igreja.</p>
+    </section>
+    <p class="login-footer">Acesso restrito à equipe autorizada.</p>
+  </main>
+  <script src="admin-login.js"></script>
+</body></html>

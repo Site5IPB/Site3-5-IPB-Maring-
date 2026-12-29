@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Painel Administrativo | SIPB Maringá</title>
+  <link rel="icon" href="../asssets/logo/ipb.ico">
+  <link rel="stylesheet" href="../beckend/css/global.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <a class="admin-brand" href="index.html"><img src="../asssets/logo/ipb.ico" alt=""><span><strong>SIPB Maringá</strong><small>Administração</small></span></a>
+      <nav class="admin-nav" aria-label="Menu administrativo">
+        <button class="admin-nav-link active" data-view="inicio"><span>⌂</span> Visão geral</button>
+        <button class="admin-nav-link" data-view="eventos"><span>▦</span> Eventos e programações</button>
+        <button class="admin-nav-link" data-view="oracoes"><span>♡</span> Pedidos de oração</button>
+        <button class="admin-nav-link" data-view="materiais"><span>▤</span> Materiais e estudos</button>
+        <button class="admin-nav-link" data-view="imagens"><span>▧</span> Biblioteca de imagens</button>
+        <button class="admin-nav-link" data-view="usuarios"><span>♙</span> Usuários e permissões</button>
+        <button class="admin-nav-link" data-view="configuracoes"><span>⚙</span> Configurações</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="../index.html">↗ Visualizar site</a>
+        <button id="logout-button" class="logout-button">⇥ Sair do painel</button>
+      </div>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Abrir menu">☰</button>
+        <div><span class="admin-eyebrow">PAINEL DE CONTROLE</span><h1 id="view-title">Visão geral</h1></div>
+        <div class="admin-user"><span class="admin-avatar">SG</span><span><strong>Administrador</strong><small>Sessão autenticada</small></span></div>
+      </header>
+      <div id="admin-content" class="admin-content">
+        <section class="welcome-panel">
+          <div><p class="admin-eyebrow">BEM-VINDO À ADMINISTRAÇÃO</p><h2>Gerencie os conteúdos da igreja.</h2><p>Acompanhe as áreas do site e mantenha as informações atualizadas em um só lugar.</p></div>
+          <span class="welcome-mark" aria-hidden="true">✦</span>
+        </section>
+        <div class="section-heading"><div><h2>Resumo do sistema</h2><p>Conexão com o serviço e bancos de dados.</p></div><button id="refresh-status" class="admin-button admin-button-outline">↻ Atualizar</button></div>
+        <div class="status-grid" id="status-grid"><article class="status-card"><span>API</span><strong>Verificando…</strong><small>Serviço principal</small></article><article class="status-card"><span>Bancos de dados</span><strong>Verificando…</strong><small>Conexões D1</small></article><article class="status-card"><span>Biblioteca de imagens</span><strong>Verificando…</strong><small>Integração de mídia</small></article></div>
+        <div class="section-heading"><div><h2>Módulos administrativos</h2><p>Selecione uma área para começar.</p></div></div>
+        <div class="module-grid">
+          <button class="module-card" data-view="eventos"><span class="module-icon">▦</span><strong>Eventos e programações</strong><small>Gerenciar agenda fixa, ocorrências e eventos especiais.</small><span class="module-action">Abrir módulo →</span></button>
+          <button class="module-card" data-view="oracoes"><span class="module-icon">♡</span><strong>Pedidos de oração</strong><small>Revisar, aprovar, recusar e arquivar solicitações.</small><span class="module-action">Abrir módulo →</span></button>
+          <button class="module-card" data-view="materiais"><span class="module-icon">▤</span><strong>Materiais e estudos</strong><small>Organizar estudos, documentos e conteúdos.</small><span class="module-action">Abrir módulo →</span></button>
+          <button class="module-card" data-view="imagens"><span class="module-icon">▧</span><strong>Biblioteca de imagens</strong><small>Centralizar imagens para reutilização em publicações.</small><span class="module-action">Abrir módulo →</span></button>
+          <button class="module-card" data-view="usuarios"><span class="module-icon">♙</span><strong>Usuários e permissões</strong><small>Administrar acessos e responsabilidades.</small><span class="module-action">Abrir módulo →</span></button>
+          <button class="module-card" data-view="configuracoes"><span class="module-icon">⚙</span><strong>Configurações</strong><small>Dados institucionais e preferências do sistema.</small><span class="module-action">Abrir módulo →</span></button>
+        </div>
+        <p class="admin-notice" id="system-notice">Os módulos serão habilitados conforme a configuração e validação das tabelas de cada banco.</p>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

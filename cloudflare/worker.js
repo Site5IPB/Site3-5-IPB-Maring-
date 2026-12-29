@@ -56,7 +56,7 @@ export default {
 
         const encoder = new TextEncoder();
         const base64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)))
-            .replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+            .replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
         const fromBase64url = (value) => {
             const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
             const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);

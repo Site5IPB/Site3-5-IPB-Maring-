@@ -50,19 +50,97 @@ export default {
         }
 
         // =================================================
+        // AUTENTICAÇÃO ADMINISTRATIVA — SESSÃO ASSINADA
+        // Credenciais e chave de assinatura existem somente em Worker Secrets.
+        // =================================================
+
+        const encoder = new TextEncoder();
+        const base64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)))
+            .replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+        const fromBase64url = (value) => {
+            const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+            const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+            return Uint8Array.from(atob(padded), char => char.charCodeAt(0));
+        };
+        const chaveSessao = async () => crypto.subtle.importKey(
+            "raw", encoder.encode(env.ADMIN_SESSION_SECRET),
+            { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]
+        );
+        const criarToken = async (usuario) => {
+            const payload = base64url(encoder.encode(JSON.stringify({
+                sub: usuario,
+                exp: Math.floor(Date.now() / 1000) + 8 * 60 * 60
+            })));
+            const assinatura = await crypto.subtle.sign(
+                "HMAC", await chaveSessao(), encoder.encode(payload)
+            );
+            return payload + "." + base64url(assinatura);
+        };
+        const validarToken = async (token) => {
+            try {
+                const partes = token.split(".");
+                if (partes.length !== 2) return false;
+                const assinaturaValida = await crypto.subtle.verify(
+                    "HMAC", await chaveSessao(),
+                    fromBase64url(partes[1]), encoder.encode(partes[0])
+                );
+                if (!assinaturaValida) return false;
+                const payload = JSON.parse(new TextDecoder().decode(fromBase64url(partes[0])));
+                return payload.sub === env.ADMIN_USER &&
+                    Number.isFinite(payload.exp) &&
+                    payload.exp > Math.floor(Date.now() / 1000);
+            } catch {
+                return false;
+            }
+        };
+        const compararSegredo = async (a, b) => {
+            const [hashA, hashB] = await Promise.all([
+                crypto.subtle.digest("SHA-256", encoder.encode(a)),
+                crypto.subtle.digest("SHA-256", encoder.encode(b))
+            ]);
+            const x = new Uint8Array(hashA);
+            const y = new Uint8Array(hashB);
+            let diferenca = 0;
+            for (let i = 0; i < x.length; i++) diferenca |= x[i] ^ y[i];
+            return diferenca === 0;
+        };
+
+        if (pathname === "/api/admin/login" && method === "POST") {
+            if (!env.ADMIN_USER || !env.ADMIN_PASSWORD || !env.ADMIN_SESSION_SECRET) {
+                return erro("Autenticação administrativa não configurada no Worker.", 503);
+            }
+            let credenciais;
+            try {
+                credenciais = await request.json();
+            } catch {
+                return erro("Envie usuário e senha em formato JSON.", 400);
+            }
+            const usuario = typeof credenciais.usuario === "string" ? credenciais.usuario.trim() : "";
+            const senha = typeof credenciais.senha === "string" ? credenciais.senha : "";
+            const usuarioValido = await compararSegredo(usuario, env.ADMIN_USER);
+            const senhaValida = await compararSegredo(senha, env.ADMIN_PASSWORD);
+            if (!usuarioValido || !senhaValida) {
+                return erro("Usuário ou senha inválidos.", 401);
+            }
+            return json({
+                sucesso: true,
+                token: await criarToken(usuario),
+                tipo: "Bearer",
+                expira_em: 28800
+            });
+        }
+
+        // =================================================
         // AUTENTICAÇÃO ADMINISTRATIVA PROVISÓRIA
         // =================================================
 
-        const verificarAdmin = () => {
-            const secret = env.Admin_IPB;
-            const authorization =
-                request.headers.get("Authorization");
-
-            if (!secret || !authorization) {
-                return false;
-            }
-
-            return authorization === `Bearer ${secret}`;
+        const verificarAdmin = async () => {
+            const authorization = request.headers.get("Authorization") || "";
+            const token = authorization.startsWith("Bearer ")
+                ? authorization.slice(7).trim()
+                : "";
+            if (!token || !env.ADMIN_SESSION_SECRET || !env.ADMIN_USER) return false;
+            return await validarToken(token);
         };
 
         // =================================================
@@ -73,7 +151,7 @@ export default {
             pathname === "/api/admin" ||
             pathname.startsWith("/api/admin/")
         ) {
-            if (!verificarAdmin()) {
+            if (!(await verificarAdmin())) {
                 return erro("Acesso não autorizado.", 401);
             }
 
